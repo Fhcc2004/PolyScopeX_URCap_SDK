@@ -1,0 +1,15 @@
+metadata:
+  vendorID: "grau-eng"
+  urcapID: "grau-eng"
+  vendorName: "grau"
+  urcapName: "palletizer"
+  version: 1.0.0
+artifacts:
+  webArchives:
+  - id: "grau-eng-frontend"
+    folder: "grau-eng-frontend"
+  
+  containers:
+  - id: "grau-eng-backend"
+    image: "grau-eng-backend:latest"
+  

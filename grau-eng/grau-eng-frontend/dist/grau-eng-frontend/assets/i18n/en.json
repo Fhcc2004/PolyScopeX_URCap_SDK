@@ -1,0 +1,29 @@
+{
+        "application": {
+          "nodes": {
+            "grau-eng-grau-eng-pallet-setup": {
+              "title": "Pallet Setup",
+              "supportiveText": "Pallet Setup - Supportive Text"
+              }
+        }
+    },
+        "program": {
+          "tree": {
+            "nodes": {
+              "grau-eng-grau-eng-palletize": "Palletize"
+          }
+        }
+      },
+        "program-node-labels": {
+            "palletize": {
+                "nodeTitle": "Node Title",
+                "subTitle": "Sub Title - {{ dynamicValue }}"
+            }
+        },
+        "operator-screen": {
+          "grau-eng-grau-eng-pallet-operater": {
+            "title": "Pallet Operater"
+            }
+        
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "bomFormat": "Universal Robots",
+  "components": {
+    "@universal-robots/contribution-api": "22.36.359",
+    "@universal-robots/designtokens": "22.36.359",
+    "@universal-robots/ros2-foxglove-interfaces": "5.2.8",
+    "@universal-robots/ros2-interfaces": "5.2.8",
+    "@universal-robots/ui-angular-components": "22.36.359",
+    "@universal-robots/ui-models": "22.36.359",
+    "@universal-robots/urcap-utils": "2.4.2",
+    "@universal-robots/utilities-units": "22.36.359"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "applicationNodes": [ 
+    {
+      "translationPath": "assets/i18n/",
+      "behaviorURI": "pallet-setup.worker.js",
+      "presenterURI": "main.js",
+      "componentTagName": "grau-eng-grau-eng-pallet-setup"
+    }
+    ],
+  "programNodes": [ 
+    {
+      "excludeFromToolbox": false,
+      "translationPath": "assets/i18n/",
+      "iconURI": "assets/icons/grau-eng.svg",
+      "behaviorURI": "palletize.worker.js",
+      "presenterURI": "main.js",
+      "componentTagName": "grau-eng-grau-eng-palletize"
+    }],
+  "smartSkills": [],
+  "sidebarItems": [],
+  "operatorScreens": [ 
+    {
+      "translationPath": "assets/i18n/",
+      "behaviorURI": "pallet-operater.worker.js",
+      "presenterURI": "main.js",
+      "componentTagName": "grau-eng-grau-eng-pallet-operater"
+    }]
+}
