@@ -1,0 +1,80 @@
+@import '../../../styles.scss';
+
+.operator-layout {
+  padding: 16px 16px 180px 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.operator-panel {
+  border: 1px solid #d6d6d6;
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.panel-top-bar {
+  background: #222;
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 12px;
+}
+
+.panel-body {
+  padding: 12px;
+}
+
+.control-group {
+  margin-bottom: 12px;
+}
+
+.control-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.box-type-select {
+  padding: 6px 10px;
+  min-width: 220px;
+}
+
+.placed-count {
+  margin-top: 8px;
+}
+
+.progress-wrapper {
+  margin-top: 8px;
+}
+
+.progress-track {
+  height: 12px;
+  background: #e0e0e0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #4caf50;
+}
+
+.progress-text {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.actions-row {
+  margin-top: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.pallet-canvas {
+  display: block;
+  border: 1px solid #ccc;
+  background: #f8f8f8;
+}
