@@ -1,63 +1,70 @@
-<div style="padding: 16px 16px 180px 16px; max-width: 760px;">
-  <div style="margin-bottom: 12px;">
-    <label for="boxType" style="display:block; font-weight:600; margin-bottom:4px;">Box type</label>
-    <select
-      id="boxType"
-      [value]="selectedBoxTypeKey"
-      (change)="onBoxTypeChange($any($event.target).value)"
-      style="padding:6px 10px; min-width: 220px;">
-      <option *ngFor="let type of boxTypes" [value]="type.key">
-        {{ type.label }}
-      </option>
-    </select>
-  </div>
+<div class="operator-layout">
+  <div class="operator-panel" *ngFor="let side of sidePanels">
+    <div class="panel-top-bar">
+      {{ side.label }}
+    </div>
 
-  <p style="margin-top: 8px;">Placed: {{ placedCount }} / {{ totalCount }}</p>
-
-  <div style="margin-top: 8px;">
-    <div style="height: 12px; background: #e0e0e0; border-radius: 6px; overflow: hidden;">
-      <div
-        [style.width.%]="progressPercent"
-        style="height: 100%; background: #4caf50;">
+    <div class="panel-body">
+      <div class="control-group">
+        <label class="control-label" [attr.for]="'boxType-' + side.id">Box type</label>
+        <select
+          [id]="'boxType-' + side.id"
+          [value]="side.selectedBoxTypeKey"
+          (change)="onBoxTypeChange(side, $any($event.target).value)"
+          class="box-type-select">
+          <option *ngFor="let type of boxTypes" [value]="type.key">
+            {{ type.label }}
+          </option>
+        </select>
       </div>
-    </div>
-    <div style="margin-top: 4px; font-size: 13px;">
-      {{ progressPercent.toFixed(0) }}% complete
+
+      <p class="placed-count">Placed: {{ side.placedCount }} / {{ getTotalCount(side) }}</p>
+
+      <div class="progress-wrapper">
+        <div class="progress-track">
+          <div
+            [style.width.%]="getProgressPercent(side)"
+            class="progress-fill">
+          </div>
+        </div>
+        <div class="progress-text">
+          {{ getProgressPercent(side).toFixed(0) }}% complete
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" (click)="decreasePlaced(side)">-1 box</button>
+        <button type="button" (click)="increasePlaced(side)">+1 box</button>
+        <span>Current placed: {{ side.placedCount }}</span>
+      </div>
+
+      <svg
+        width="100%"
+        [attr.height]="(280 * 100) / 420 + '%'"
+        viewBox="0 0 420 280"
+        preserveAspectRatio="xMidYMid meet"
+        class="pallet-canvas">
+        <rect
+          x="20"
+          y="20"
+          [attr.width]="palletWidth"
+          [attr.height]="palletHeight"
+          fill="#ffffff"
+          stroke="#333"
+          stroke-width="2">
+        </rect>
+
+        <ng-container *ngFor="let box of side.boxes">
+          <rect
+            [attr.x]="box.x"
+            [attr.y]="box.y"
+            [attr.width]="side.boxWidth"
+            [attr.height]="side.boxHeight"
+            [attr.fill]="box.placed ? '#4caf50' : '#e0e0e0'"
+            stroke="#222">
+          </rect>
+        </ng-container>
+      </svg>
     </div>
   </div>
-
-  <div style="margin-top: 12px; margin-bottom: 12px; display: flex; gap: 8px; align-items: center;">
-    <button type="button" (click)="decreasePlaced()">-1 box</button>
-    <button type="button" (click)="increasePlaced()">+1 box</button>
-    <span>Current placed: {{ placedCount }}</span>
-  </div>
-
-  <svg
-    width="100%"
-    [attr.height]="(280 * 100) / 420 + '%'"
-    viewBox="0 0 420 280"
-    preserveAspectRatio="xMidYMid meet"
-    style="display: block; border: 1px solid #ccc; background: #f8f8f8;">
-    <rect
-      x="20"
-      y="20"
-      [attr.width]="palletWidth"
-      [attr.height]="palletHeight"
-      fill="#ffffff"
-      stroke="#333"
-      stroke-width="2">
-    </rect>
-
-    <ng-container *ngFor="let box of boxes">
-      <rect
-        [attr.x]="box.x"
-        [attr.y]="box.y"
-        [attr.width]="boxWidth"
-        [attr.height]="boxHeight"
-        [attr.fill]="box.placed ? '#4caf50' : '#e0e0e0'"
-        stroke="#222">
-      </rect>
-    </ng-container>
-  </svg>
-
 </div>
